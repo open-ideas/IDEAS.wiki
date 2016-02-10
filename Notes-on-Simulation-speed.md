@@ -43,7 +43,7 @@ C = N.k (number of iteration times cost of iteration)
 * Number of nonliner systems of equations + after manipulation: the last one indicates from how many he needs the derivative, and this is most important
 * Thermal enthalpy calculation: Or you add states, or you set `allowFlowReversal = false` which gives allows forward solving of the loop because the flow direction is known.
 * Pressure drop: in advanced, if `from_dp = true` it computes the mass flow rate from the pressure. In parallel circuits, dp is equal so setting `from_dp = true` reduces the system size to 1. If you have pipes in series, the mass low rate is equal for both where `from_dp = false` is advantageous.
-* If a variable `a = b/c`, with `c` a parameter it's evaluated every step checking if c isn't equal to 0. If you make d=1/c a parameter and compute `a = b*d, it's not.
+* If a variable `a = b/c`, with `c` a parameter it's evaluated every step checking if `c` isn't equal to 0. If you make `d=1/c` a parameter and compute `a = b*d`, it's not.
 * Don't use `Dassl` when you have a lot of events
 * Events cut down the potential of large time steps in implicit integrators
 
