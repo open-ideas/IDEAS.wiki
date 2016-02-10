@@ -1,6 +1,4 @@
-# IDEAS 
-
-## Slow linear buiding + non-linear HVAC + discrete control
+### IDEAS: Slow linear buiding + non-linear HVAC + discrete control
 
 Time t
 n variables y(t)
@@ -9,9 +7,9 @@ m(=n) equations F(y,t)
 `0 = H(x,z,t)` -> Algebraic equations, are solved first using the known state values
 `der(x) = G(x,z,t)` -> Differential equations (states brake algebraic loops)
 
-**1st step: solve algebraic equations**
+### 1st step: solve algebraic equations
 
-**2nd steps: solving differential equation**
+### 2nd steps: solving differential equation
 
 1) Alias variables are eliminated
 2) Sequential equations are solved (=cheap)
@@ -25,7 +23,8 @@ m(=n) equations F(y,t)
 6) Mixed algebraic loops are loved (requirs many iterations)
 * e.g. use of TAir is more efficient for hysteresis control compared to TRad, because it's directly connected to a state and not to an algebraic equation (causing an algebraic loop)
 
-**3rd step: time integration of der(x)**
+### 3rd step: time integration of der(x)
+
 * here, explicit Euler (fixed time step) solvers need a short enough timestep to avoid oscillation, typically 10 times as small as smallest time stamp. Implicit Euler (fixed time step) don't have this problems, but may lead to large sets of equations. Dymola's `Euler` solver is explicit
 * Higher order implicit methods (`Radau`, `LSodar`, `Dassl`) have a variable step due to polynomial approximation of the derivative. This is more expensive per step, but requires less steps.
 * Performance of the implicit solver can be checked at the number of F-evaluations which indicates the number of integration iterations during all step.
@@ -36,10 +35,10 @@ Also: the filter has a `riseTime`, which can be cancelled by the boolean
 * Implicit solvers use Euler methods which require derivatives, which can be done with a numerical or analytical Jacobian (the latter doesn't work for modelica functions or algorithms)
 
 C = N.k (number of iteration times cost of iteration)
-> If you remove states: N goes down, but k goes up
-> Advanced.GenerateBlockTimers = true gives more information
+* If you remove states: N goes down, but k goes up
+* Advanced.GenerateBlockTimers = true gives more information
 
-**Algebraic loops**, e.g. fluid loop
+### Algebraic loops, e.g. fluid loop
 
 * Number of nonliner systems of equations + after manipulation: the last one indicates from how many he needs the derivative, and this is most important
 * Thermal enthalpy calculation: Or you add states, or you set `allowFlowReversal = false` which gives allows forward solving of the loop because the flow direction is known.
