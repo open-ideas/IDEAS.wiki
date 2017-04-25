@@ -4,7 +4,7 @@ This topic explains how to run the IDEAS unit tests. The instructions work on Li
 ## Download BuildingsPy:
 First you need to download BuildingsPy from [https://github.com/lbl-srg/BuildingsPy](https://github.com/lbl-srg/BuildingsPy): 
 
-    git clone git@github.com:lbl-srg/BuildingsPy.git
+    git clone https://github.com/lbl-srg/BuildingsPy.git
 
 ## Install BuildingsPy:
 This package needs to be built and installed. Open terminal in the just downloaded BuildingsPy directory and execute in **Linux**:
