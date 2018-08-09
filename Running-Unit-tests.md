@@ -1,3 +1,5 @@
+These instructions are outdated.
+
 # IDEAS Unit tests
 This topic explains how to run the IDEAS unit tests. The instructions work on Linux and on Windows.
 
