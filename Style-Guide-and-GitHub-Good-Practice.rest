@@ -1,4 +1,4 @@
-This page provides a checklist that should be used when contributing a
+This page provides a checklist that should be used when contributing to a
 new class (model, block, function, etc.) to the library.
 
 General
@@ -32,7 +32,7 @@ These rules are additions to the basic rules above:
 6.  Variable names start with the symbol.  Example: ``TSet``, ``T_start``, ``pOut``, ``mFlow_nom`` (and NOT 
     ``setTemperature`` or ``outletPressure`` or ``NomMFlow`` or something like that) 
 7.  If possible and clear, abbreviate sequences to 3 letters for instances.  For long words, this is strongly 
-    encouraged, for short (4 and 5-letter words), this is not necessary, although it is possible.  Class names do 
+    encouraged; for short (4 and 5-letter words), this is not necessary, although it is possible.  Class names do 
     not have to be abbreviated. 
 8.  All variables should be instances of the ``Modelica.Units.SI`` package. 
     Examples: ``Modelica.Units.SI.Temperature`` or ``Modelica.Units.SI.MassFlowRate``.
@@ -53,19 +53,18 @@ Documentation
 7.  For complex packages, provide a User's Guide, and reference the
     User's Guide in ``IDEAS.Buildings.UsersGuide``.
 
-Use of this GitHub repository
------------------------------
+Equations and Algorithms
+------------------------
 
-1.  For every branch, an issue has to be made denoting what problem is addressed (or vice versa). The issue has to has a clear title (e.g. Changing X in Y for reason Z), and the resulting issue number has to be used to name the branch ```issue#_XinY```.
-
-2.  A single exception on this is the ```develop```-branch, which is used as a basis for development for all branches as the future ```master```-branch.
-
-3.  The ```OpenIdeas``` GitHub repository is only used for debugging and IEA EBC Annex 60 developments. Any developments of entirely new models should be made on a fork of the repo to a personal git repo, fully developed and tested there, and requested for integration in ```OpenIdeas``` with a pull request.
-
-4.  Before making a GitHub pull request of the ```compare```-branch to the ```base```-branch, always first do an opposite pull-and-merge of the desired ```base```-branch to the ```compare```-branch to have a conflict-free pull request to be reviewed by a third person.
-
-5.  Use `GitHub Flavored Markdown <https://help.github.com/articles/github-flavored-markdown/>`__ in all issue discussion or in the wiki.
-
+1.  Avoid events where possible.
+2.  Only divide by quantities that cannot take on zero. 
+3.  Use SI units in all equations.
+4.  Use the ``assert`` function to check for invalid values of parameters or variables.
+5.  Use either graphical modelling or textual code. Avoid using both within one class.
+6.  For computational efficiency, equations shall be differentiable and have a continuous first derivative.
+7.  Avoid equations where the first derivative with respect to another variable is zero, except at a single point. 
+8.  Do not replace an equation by a constant for a single value, unless the derivative of the original equation is zero for this value.
+9. Whenever possible, a Modelica tool should not have to do numerical differentiation. For example, in Dymola, if your model translation log shows ``Number of numerical Jacobians: 1`` (or any number other than zero), then enter on the command line ``Hidden.PrintFailureToDifferentiate = true;`` Next, translate the model again to see what functions cannot be differentiated symbolically. Then, implement symbolic derivatives for this function. See `implementation of function derivatives <Function-Derivatives>`__.
 
 Type Declarations
 -----------------
@@ -89,21 +88,10 @@ Type Declarations
 
    d. If a parameter value should not be changed by a user, use the ``final`` keyword.
 
-3. For any variable or parameter that may need to be solved numerically, provide a value for the ``start`` and ``nominal`` attribute.
-4. Use types from ``Modelica.SIunits`` where possible.
+3. For any variable or parameter that may need to be solved numerically, provide a value for the ``start`` and ``nominal``attributes.
+4. Use types from ``Modelica.Units.SI`` where possible.
 
-Equations and Algorithms
-------------------------
 
-1.  Avoid events where possible.
-2.  Only divide by quantities that cannot take on zero. 
-3.  Use SI units in all equations.
-4.  Use the ``assert`` function to check for invalid values of parameters or variables.
-5.  Use either graphical modeling or textual code. Avoid using both within one class.
-6.  For computational efficiency, equations shall were possible be differentiable and have a continuous first derivative.
-7.  Avoid equations where the first derivative with respect to another variable is zero, except at a single point. 
-8.  Do not replace an equation by a constant for a single value, unless the derivative of the original equation is zero for this value.
-9. Whenever possible, a Modelica tool should not have to do numerical differentiation. For example, in Dymola, if your model translation log shows ``Number of numerical Jacobians: 1`` (or any number other than zero), then enter on the command line ``Hidden.PrintFailureToDifferentiate = true;`` Next, translate the model again to see what functions cannot be differentiated symbolically. Then, implement symbolic derivatives for this function. See `implementation of function derivatives <Function-Derivatives>`__.
 
 
 
