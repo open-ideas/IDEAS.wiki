@@ -117,7 +117,7 @@ the steps to restart the private runner in case the server needs to be rebooted 
 to take over maintenance of the testing suite. 
 
 - In GitHub, go to Settings - Actions - Runners. When the runner is active and properly configured, it looks as follows:
-![Alt text](image.png)
+![](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/Resources/Scripts/tests/image.png)
 - To remove the runner (e.g. because it's not working properly), click the three dots and select "Remove runner". 
 - To add a new runner (because it's not showing up or because you've just removed it), click on the "New self-hosted runner" 
 green button. Make sure you select the Linux configuration with x64 architecture. You may not need to go through the steps 
@@ -134,7 +134,7 @@ if you close the terminal.
 The [`&` symbol](https://www.digitalocean.com/community/tutorials/nohup-command-in-linux#starting-a-process-in-the-background-using-nohup) 
 tells the command to run in the background, the output will be redirected to a `nohup.out` file. 
 - If when running the tests you keep getting errors of the type:
-![Alt text](image-2.png)
+![](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/Resources/Scripts/tests/image-2.png)
 You may want to remove the contents from the `_work` directory to start from a clean workspace. 
 Not removing the `_work` directory could lead to permission errors when running the unit tests after reconfiguration
 You can remove such directory as follows:
