@@ -1,4 +1,4 @@
-*Welcome to the IDEAS Wiki!*
+**Welcome to the IDEAS Wiki!**
 
 This Wiki provides helpful information on the following topics:
 1. GitHub Best Practices
