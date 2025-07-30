@@ -5,7 +5,7 @@ General
 -------
 
 1. Follow the conventions as specified in the Modelica IBSPA library and described in the Modelica Buildings library 
-   `User's Guide <https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_UsersGuide.html#Buildings.UsersGuide.Conventions>`. 
+   `User's Guide <https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_UsersGuide.html#Buildings.UsersGuide.Conventions>`__. 
 2. Partial classes and base classes that are not of interest to the user should be stored in a subdirectory called ``BaseClasses``.
 3. Do not copy sections of code. Use object inheritance.
 4. Implement new components of building component, fluid flow and electric systems by extending from the partial classes in the respective ``Interfaces`` directories.
