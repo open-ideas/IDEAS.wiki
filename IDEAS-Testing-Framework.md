@@ -122,8 +122,8 @@ to take over maintenance of the testing suite.
 - To add a new runner (because it's not showing up or because you've just removed it), click on the "New self-hosted runner" 
 green button. Make sure you select the Linux configuration with x64 architecture. You may not need to go through the steps 
 at the "Download" section unless you want to reinstall the GitHub Actions runner client functionality. If you want to skip 
-the "Download" section, go straight ahead to the "Configure" Section to configure and activate the runner.  
-![Alt text](IDEAS/Resources/Scripts/tests/image-1.png)
+the "Download" section, go straight ahead to the "Configure" Section to configure and activate the runner.
+![](https://github.com/open-ideas/IDEAS/blob/master/IDEAS/Resources/Scripts/tests/image-1.png)
 - More specifically, we typically use the following commands:
 ```
 cd /home/actions-runner
